@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr" data-fuar="kapali">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milli Müdafaa: Ana Sayfa</title>
+<meta name="description" content="Savunma sektörünün haberleri, envanteri, firmaları, verileri ve etkinlikleri tek merkezde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-sayfa="ana">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<div class="fuar-bandi" id="fuar-bandi" hidden>
+  <div class="kap fuar-bandi__ic">
+    <strong id="fuar-adi"></strong>
+    <span id="fuar-mesaj"></span>
+    <a href="#etkinlikler">Fuar sayfasına git</a>
+  </div>
+</div>
+
+<header class="ust" id="ust">
+  <div class="ust__serit">
+    <div class="kap ust__serit-ic">
+      <p class="ust__tarih"><span class="ikon" data-ikon="takvim"></span><span id="bugun"></span></p>
+      <p class="ust__hava" id="hava"></p>
+      <nav class="ust__serit-nav" aria-label="Üst segment"><ul class="ust__serit-liste" id="ust-serit"></ul></nav>
+      <div class="dil-secici">
+        <button class="dil-dugme" type="button" id="dil-ac" aria-haspopup="true" aria-expanded="false" aria-controls="dil-liste"><span class="ikon" data-ikon="veri"></span><span id="dil-etkin"></span><span class="ikon dil-dugme__ok" data-ikon="asagi"></span></button>
+        <ul class="dil-liste" id="dil-liste" hidden></ul>
+      </div>
+      <ul class="ust__sosyal" id="sosyal" aria-label="Sosyal medya hesapları"></ul>
+    </div>
+  </div>
+  <div class="kap ust__ana">
+    <a class="ust__logo" href="#icerik" aria-label="Milli Müdafaa ana sayfa">
+      <img src="assets/logo-beyaz.svg" alt="Milli Müdafaa" width="478" height="86">
+    </a>
+    <nav class="ust__menu" aria-label="Ana menü"><ul id="ana-menu"></ul></nav>
+    <div class="ust__eylem">
+      <button class="ikon-dugme" type="button" id="arama-ac" aria-haspopup="dialog" aria-controls="arama-pencere"><span class="ikon" data-ikon="ara"></span><span class="ikon-dugme__ad">Ara</span></button>
+      <button class="ikon-dugme ust__menu-dugme" type="button" id="menu-ac" aria-haspopup="dialog" aria-controls="cekmece" aria-expanded="false"><span class="ikon" data-ikon="menu"></span><span class="ikon-dugme__ad">Menü</span></button>
+    </div>
+  </div>
+  <div class="acilir" id="mega" hidden>
+    <ul class="acilir__liste" id="mega-liste"></ul>
+    <a class="acilir__tumu" id="mega-tumu" href="#icerik"><span id="mega-ad"></span><span class="ikon" data-ikon="sag"></span></a>
+  </div>
+</header>
+
+<dialog class="cekmece" id="cekmece" aria-label="Menü">
+  <div class="cekmece__bas">
+    <img src="assets/logo-beyaz.svg" alt="Milli Müdafaa" width="478" height="86" class="cekmece__logo">
+    <button class="cekmece__kapat" type="button" id="menu-kapat" aria-label="Menüyü kapat"><span class="ikon" data-ikon="kapat"></span></button>
+  </div>
+  <nav aria-label="Tüm bölümler" id="cekmece-menu"></nav>
+  <div class="cekmece__alt">
+    <p class="cekmece__alt-bas"><span class="ikon" data-ikon="dunya"></span><span>Dil</span></p>
+    <ul class="cekmece__diller" id="cekmece-diller"></ul>
+    <ul class="ust__sosyal alt__sosyal cekmece__sosyal" id="cekmece-sosyal" aria-label="Sosyal medya hesapları"></ul>
+  </div>
+</dialog>
+
+<dialog class="arama-pencere" id="arama-pencere" aria-labelledby="arama-pencere-baslik">
+  <div class="kap arama-pencere__ic">
+    <div class="arama-pencere__bas">
+      <p class="arama-pencere__baslik" id="arama-pencere-baslik">Merkezde ara</p>
+      <button class="ikon-dugme ikon-dugme--acik" type="button" id="arama-kapat"><span class="ikon" data-ikon="kapat"></span><span class="ikon-dugme__ad">Kapat</span></button>
+    </div>
+    <form class="arama" id="arama-form" role="search" novalidate>
+      <span class="ikon arama__ikon" data-ikon="ara"></span>
+      <label class="gorunmez" for="arama-kutu">Aranacak kelime</label>
+      <input id="arama-kutu" name="q" type="search" maxlength="80" autocomplete="off" placeholder="Ürün, firma, etkinlik ya da haber ara">
+      <button class="hap hap--dolu" type="submit">Ara</button>
+    </form>
+    <div class="arama__suzgec" id="arama-suzgec" role="group" aria-label="Sonuç türü"></div>
+    <div class="arama__sik"><p class="arama__sik-ad">Sık arananlar</p><ul id="arama-sik"></ul></div>
+    <p class="arama__durum" id="arama-durum" role="status" aria-live="polite"></p>
+    <ul class="arama__sonuc" id="arama-sonuc"></ul>
+  </div>
+</dialog>
+
+<div class="sayfa">
+<main id="icerik">
+
+<div class="son-dakika" aria-label="Son dakika">
+  <div class="kap son-dakika__ic">
+    <p class="son-dakika__etiket"><span class="son-dakika__isik" aria-hidden="true"></span>Son dakika</p>
+    <div class="son-dakika__pencere" id="son-dakika-pencere" tabindex="0">
+      <ul class="son-dakika__liste" id="son-dakika"></ul>
+    </div>
+  </div>
+</div>
+
+<section class="kap vitrin" id="gundem" aria-labelledby="vitrin-baslik">
+  <h1 id="vitrin-baslik" class="gorunmez">Milli Müdafaa: savunma sektörünün tamamı, tek merkezde</h1>
+  <div class="vitrin__izgara">
+    <div class="surgu" aria-roledescription="karusel" aria-label="Manşet haberleri">
+      <ul class="surgu__ray" id="surgu-ray" tabindex="0"></ul>
+      <div class="surgu__kontrol">
+        <p class="surgu__sayac rakam" id="surgu-sayac" aria-live="polite"></p>
+        <button class="yuvarlak" type="button" id="surgu-geri" aria-label="Önceki manşet"><span class="ikon" data-ikon="sol"></span></button>
+        <button class="yuvarlak" type="button" id="surgu-ileri" aria-label="Sonraki manşet"><span class="ikon" data-ikon="sag"></span></button>
+      </div>
+    </div>
+    <aside class="vitrin__yan" aria-label="Diğer manşetler">
+      <ul class="vitrin__liste" id="diger-manset"></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="bolum" aria-labelledby="b-gundem">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="gundem"></span><div><p class="bolum__ust">Gündem</p><h2 id="b-gundem">Sektörde Bugün</h2></div></div><div class="sekmeler sekmeler--kucuk sekmeler--bas" role="tablist" aria-label="Haber kategorileri" id="haber-sekmeler"></div></div>
+    <div class="haber-pano" id="haber-pano" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="borsa-seridi" id="borsa" aria-labelledby="b-borsa">
+  <div class="borsa-seridi__fon" aria-hidden="true"></div>
+  <div class="kap borsa-seridi__ic">
+    <div class="borsa-seridi__bas">
+      <h2 id="b-borsa"><span class="ikon" data-ikon="borsa"></span>Savunma Borsası</h2>
+      <p class="borsa__canli"><span class="son-dakika__isik" aria-hidden="true"></span><span id="borsa-saat"></span></p>
+      <div class="sekmeler sekmeler--koyu sekmeler--kucuk" role="tablist" aria-label="Piyasa" id="borsa-sekmeler"></div>
+      <button class="bag-ikon bag-ikon--koyu" type="button" id="borsa-bilgi" aria-expanded="false" aria-controls="borsa-not" aria-label="Bilgi notunu aç ya da kapat"><span class="ikon" data-ikon="bilgi"></span></button>
+      <a class="bag-ikon bag-ikon--koyu" href="#borsa" aria-label="Piyasa ekranının tamamını gör"><span class="ikon" data-ikon="sag"></span></a>
+    </div>
+    <ul class="borsa-seridi__liste" id="borsa-pano" role="tabpanel" tabindex="0"></ul>
+    <p class="kaynak" id="borsa-not" hidden></p>
+  </div>
+</section>
+
+<section class="bolum bolum--alt" id="ozet" aria-labelledby="b-ozet">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="saat"></span><div><p class="bolum__ust">Günün Özeti</p><h2 id="b-ozet">Beş Gelişme, Beş Dakika</h2></div></div><div class="bolum__eylem"><a class="hap hap--dolu hap--ikon" href="#spiker"><span class="ikon" data-ikon="oynat"></span><span>Sesli dinle</span></a><a class="hap hap--ikon" href="#gundem"><span>Özet arşivi</span><span class="ikon" data-ikon="sag"></span></a></div></div>
+    <div class="ozet5" id="ozet5">
+      <article class="ozet5__sahne" id="ozet-sahne"></article>
+      <ol class="ozet5__liste" id="ozet-liste"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="dosyalar" aria-labelledby="b-dosya">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="dosya"></span><div><p class="bolum__ust">Analiz ve Dosyalar</p><h2 id="b-dosya">Dosyalar</h2></div></div><a class="hap hap--ikon" href="#gundem"><span>Tüm dosyalar</span><span class="ikon" data-ikon="sag"></span></a></div>
+    <ol class="dosyalar" id="dosya-liste"></ol>
+  </div>
+</section>
+
+<section class="bolum bolum--alt" id="hangar" aria-labelledby="b-hangar">
+  <span id="envanter" class="capa"></span>
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="hangar"></span><div><p class="bolum__ust">Hangar</p><h2 id="b-hangar">Hangar Vitrini</h2></div></div><div class="bolum__eylem"><div class="sekmeler sekmeler--kucuk sekmeler--bas" role="tablist" aria-label="Platform sınıfları" id="hangar-sekmeler"></div><a class="hap hap--kucuk hap--ikon" href="#hangar"><span>Tüm platformlar</span><span class="ikon" data-ikon="sag"></span></a></div></div>
+    <div class="vitrin-hangar" id="hangar-pano" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="bolum bolum--fon bolum--fon-tank" id="etkinlikler" aria-labelledby="b-etkinlik">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="takvim"></span><div><p class="bolum__ust">Etkinlikler</p><h2 id="b-etkinlik">Takvimde Sırada Ne Var</h2></div></div><div class="bolum__eylem"><div class="sekmeler sekmeler--kucuk sekmeler--bas" role="tablist" aria-label="Etkinlik türleri" id="etkinlik-sekmeler"></div><a class="hap hap--kucuk hap--ikon" href="#etkinlikler"><span>Takvimin tamamı</span><span class="ikon" data-ikon="sag"></span></a></div></div>
+    <div class="etkinlik-pano" id="takvim" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="bolum bolum--gorsel" id="firmalar" aria-labelledby="b-firma">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="firmalar"></span><div><p class="bolum__ust">Firmalar</p><h2 id="b-firma">Firma Rehberi</h2></div></div><a class="hap hap--ikon" href="#firmalar"><span>Kataloğu aç</span><span class="ikon" data-ikon="sag"></span></a></div>
+    <ul class="firmalar" id="firma-liste"></ul>
+  </div>
+</section>
+
+<section class="bolum bolum--alt bolum--fon bolum--fon-ucak" id="veri" aria-labelledby="b-veri">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="veri"></span><div><p class="bolum__ust">Veri ve Haritalar</p><h2 id="b-veri">Rakamlarla Sektör</h2></div></div><a class="hap hap--ikon" href="#veri"><span>Tüm veriler</span><span class="ikon" data-ikon="sag"></span></a></div>
+    <dl class="gostergeler" id="gostergeler"></dl>
+    <div class="veri">
+      <figure class="harita" aria-labelledby="harita-baslik">
+        <figcaption class="harita__bas"><h3 id="harita-baslik">İhracat Haritası</h3><div class="harita__secici" role="group" aria-label="Harita görünümü" id="harita-secici"></div></figcaption>
+        <div class="harita__sahne"><div class="harita__tuval" id="harita-tuval"></div><a class="harita__ac" href="#harita"><span class="ikon" data-ikon="buyut"></span><span>Haritayı aç</span></a></div>
+        <div class="harita__serit"><button class="yuvarlak yuvarlak--kucuk" type="button" id="harita-geri" aria-label="Önceki kayıtlar"><span class="ikon" data-ikon="sol"></span></button><ul class="harita__liste" id="harita-liste" tabindex="0"></ul><button class="yuvarlak yuvarlak--kucuk" type="button" id="harita-ileri" aria-label="Sonraki kayıtlar"><span class="ikon" data-ikon="sag"></span></button></div>
+        <div class="harita__alt"><p class="harita__alt-bas">Kayıt durumu</p><ul class="harita__lejant" id="harita-lejant"></ul></div>
+      </figure>
+      <div class="veri__yan">
+        <figure class="grafik" aria-labelledby="grafik-baslik">
+          <figcaption><span class="rozet-ikon rozet-ikon--kucuk" data-ikon="grafik"></span><h3 id="grafik-baslik"></h3><a class="bag-ikon" href="#veri" aria-label="İhracat verilerinin tamamını gör"><span class="ikon" data-ikon="sag"></span></a></figcaption>
+          <ul class="grafik__cubuklar" id="grafik-cubuklar"></ul>
+          <p class="kaynak" id="grafik-kaynak"></p>
+        </figure>
+        <ul class="veri__satirlar" id="veri-satirlar"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="podcast" aria-labelledby="b-podcast">
+  <span id="medya" class="capa"></span>
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="mikrofon"></span><div><p class="bolum__ust">Podcast</p><h2 id="b-podcast">Dinleyerek Takip Et</h2></div></div><a class="hap hap--ikon" href="#medya"><span>Tüm bölümler</span><span class="ikon" data-ikon="sag"></span></a></div>
+    <ul class="pk" id="podcast-liste"></ul>
+  </div>
+</section>
+
+<section class="bolum bolum--alt bolum--doku" id="akademi" aria-labelledby="b-akademi">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="akademi"></span><div><p class="bolum__ust">Müdafaa Akademi</p><h2 id="b-akademi">Sektöre İlk Adım</h2></div></div><a class="hap hap--ikon" href="#akademi"><span>Akademi ana sayfası</span><span class="ikon" data-ikon="sag"></span></a></div>
+    <ul class="adimlar" id="akademi-izgara"></ul>
+  </div>
+</section>
+
+<section class="bolum bolum--haki" id="kisa-video" aria-labelledby="b-video">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="oynat"></span><div><p class="bolum__ust">Video</p><h2 id="b-video">60 Saniyede Bir Sistem</h2></div></div><div class="bolum__eylem"><button class="yuvarlak yuvarlak--kucuk" type="button" id="video-geri" aria-label="Önceki videolar"><span class="ikon" data-ikon="sol"></span></button><button class="yuvarlak yuvarlak--kucuk" type="button" id="video-ileri" aria-label="Sonraki videolar"><span class="ikon" data-ikon="sag"></span></button><a class="hap hap--dolu hap--ikon" href="#medya"><span>Tüm videolar</span><span class="ikon" data-ikon="sag"></span></a></div></div>
+    <ul class="akis" id="video-liste" tabindex="0" aria-label="Kısa videolar"></ul>
+  </div>
+</section>
+
+<section class="bolum bolum--alt" id="infografik" aria-labelledby="b-info">
+  <div class="kap">
+    <div class="bolum__bas"><div class="bolum__ad"><span class="rozet-ikon" data-ikon="grafik"></span><div><p class="bolum__ust">İnfografik</p><h2 id="b-info">Rakamlarla Savunma</h2></div></div><a class="hap hap--ikon" href="#medya"><span>Tüm infografikler</span><span class="ikon" data-ikon="sag"></span></a></div>
+    <div class="izgara izgara--4" id="info-izgara"></div>
+  </div>
+</section>
+
+<section class="bolum" aria-labelledby="b-kimlik">
+  <div class="kap">
+    <h2 id="b-kimlik" class="gorunmez">Müdafaa Hafızası ve Ödüller</h2>
+    <div class="kimlik">
+      <article class="hafiza" id="hafiza"></article>
+      <article class="odul" id="oduller"></article>
+    </div>
+  </div>
+</section>
+
+<section class="bolum bolum--alt" id="bulten" aria-labelledby="b-bulten">
+  <div class="kap bulten">
+    <div>
+      <div class="bolum__ad"><span class="rozet-ikon" data-ikon="zarf"></span><div><p class="bolum__ust">E-bülten</p><h2 id="b-bulten">E-Bültene Kaydol</h2></div></div>
+      <p class="bulten__metin">Sektörün öne çıkan beş gelişmesi; kısa, kaynaklı ve seçtiğin saatte e-postanda.</p>
+    </div>
+    <form class="bulten__form" id="bulten-form" novalidate>
+      <fieldset class="bulten__zaman">
+        <legend>Ne zaman gelsin?</legend>
+        <div class="bulten__secenekler" id="bulten-secenekler"></div>
+      </fieldset>
+      <label for="bulten-eposta">E-posta adresin</label>
+      <div class="bulten__satir">
+        <input id="bulten-eposta" name="eposta" type="email" maxlength="120" autocomplete="email" placeholder="ad@ornek.com" aria-describedby="bulten-durum">
+        <button class="hap hap--dolu" type="submit">Kaydol</button>
+      </div>
+      <label class="bulten__onay"><input type="checkbox" id="bulten-onay" name="onay"><span>Aydınlatma Metni'ni okudum; e-posta almayı kabul ediyorum.</span></label>
+      <p class="bulten__durum" id="bulten-durum" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="alt alt--ortali">
+  <div class="alt__sahne" aria-hidden="true"><span class="alt__gorsel"></span></div>
+  <div class="kap alt__ic">
+    <div class="alt__ust">
+      <div class="alt__marka">
+        <img src="assets/logo-beyaz.svg" alt="Milli Müdafaa" width="478" height="86" class="alt__logo">
+        <p class="alt__metin" id="alt-hakkinda"></p>
+      </div>
+      <div class="alt__indir">
+        <ul class="alt__uygulamalar" id="uygulamalar" aria-label="Mobil uygulamalar"></ul>
+      </div>
+      <div class="alt__takip">
+        <ul class="ust__sosyal alt__sosyal" id="alt-sosyal" aria-label="Sosyal medya hesapları"></ul>
+      </div>
+    </div>
+    <div class="alt__menuler">
+      <div class="alt__grup"><button class="alt__grup-dugme" type="button" aria-expanded="false" aria-controls="alt-bolumler"><span>Bölümler</span><span class="ikon" data-ikon="asagi"></span></button><nav class="alt__satir" aria-label="Bölümler"><ul id="alt-bolumler"></ul></nav></div>
+      <div class="alt__grup alt__grup--kucuk"><button class="alt__grup-dugme" type="button" aria-expanded="false" aria-controls="alt-kurumsal"><span>Kurumsal</span><span class="ikon" data-ikon="asagi"></span></button><div class="alt__satir alt__satir--kucuk"><ul id="alt-kurumsal"></ul></div></div>
+      <div class="alt__grup alt__grup--kucuk"><button class="alt__grup-dugme" type="button" aria-expanded="false" aria-controls="alt-yasal"><span>Yasal</span><span class="ikon" data-ikon="asagi"></span></button><div class="alt__satir alt__satir--kucuk"><ul id="alt-yasal"></ul></div></div>
+    </div>
+    <p class="alt__not" id="alt-not"></p>
+    <div class="alt__imza-satiri">
+      <p class="alt__telif">Milli Müdafaa © 2026, tüm hakları saklıdır.</p>
+      <p class="imza" aria-label="Gavia Works imzası">&lt;/&gt; Gavia Works</p>
+    </div>
+  </div>
+</footer>
+
+<aside class="spiker spiker--kucuk" id="spiker" aria-label="Müdafaa Spiker">
+  <button class="spiker__halka" type="button" id="spiker-ac" aria-expanded="false" aria-controls="spiker-kart" aria-label="Müdafaa Spiker'ı aç"><span class="spiker__yuz" id="spiker-yuz-kucuk"></span></button>
+  <div class="spiker__kart" id="spiker-kart" hidden>
+    <div class="spiker__portre" id="spiker-portre"></div>
+    <div class="spiker__ust">
+      <p class="spiker__kanal"><span class="ikon" data-ikon="yayin"></span><span>Milli Müdafaa</span><span class="spiker__kanal-ayrac" aria-hidden="true"></span><span>Spiker</span></p>
+      <button class="spiker__kucult" type="button" id="spiker-kucult" aria-label="Spikeri küçült"><span class="ikon" data-ikon="eksi"></span></button>
+    </div>
+    <div class="spiker__alt">
+      <div class="spiker__kimlik"><p class="spiker__ad" id="spiker-ad"></p><p class="spiker__slogan" id="spiker-slogan"></p></div>
+      <div class="spiker__siradaki"><span class="spiker__siradaki-ad">Sıradaki</span><span class="spiker__siradaki-metin" id="spiker-siradaki"></span></div>
+      <p class="spiker__saat rakam" id="spiker-saat"></p>
+      <div class="spiker__oynatici">
+        <button class="spiker__dugme" type="button" id="spiker-oynat" aria-pressed="false"><span class="ikon" id="spiker-ikon"></span><span class="gorunmez" id="spiker-eylem">Bülteni oynat</span></button>
+        <div class="spiker__bilgi">
+          <p class="spiker__baslik" id="spiker-baslik"></p>
+          <p class="spiker__sayac"><span class="rakam" id="spiker-sira"></span><span class="rakam spiker__sure" id="spiker-sure"></span></p>
+          <span class="spiker__cizgi" aria-hidden="true"><span id="spiker-ilerleme"></span></span>
+        </div>
+      </div>
+      <p class="spiker__altyazi" id="spiker-satir" aria-live="polite" hidden></p>
+      <div class="spiker__eylemler">
+        <button class="spiker__eylem" type="button" id="spiker-sor"><span class="ikon" data-ikon="mikrofon"></span><span>Sor</span></button>
+        <button class="spiker__eylem" type="button" id="spiker-altyazi" aria-pressed="false"><span class="ikon" data-ikon="altyazi"></span><span>Altyazı</span></button>
+        <button class="spiker__eylem rakam" type="button" id="spiker-hiz" aria-label="Okuma hızı">1x</button>
+        <a class="spiker__eylem" href="#ozet" id="spiker-haber"><span class="ikon" data-ikon="git"></span><span>Haber</span></a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<button class="yukari" type="button" id="yukari" aria-label="Sayfanın başına çık" hidden><span class="ikon" data-ikon="ucak"></span></button>
+
+<script src="js/data.mock.js"></script>
+<script src="js/harita.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sayfalar-ek.js"></script>
+</body>
+</html>

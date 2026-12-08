@@ -1,0 +1,85 @@
+/* Milli Müdafaa tasarım tokenları. Renk, tipografi ve ölçü yalnızca buradan yönetilir. */
+:root {
+  /* Marka (logodan ölçüldü) */
+  --mm-primary: #3B4022;
+  --mm-secondary: #899C3F;
+  /* Türetilen yeşiller: yalnızca vurgu (buton, etiket, ince çizgi, veri) */
+  --mm-secondary-strong: #5E6E24;
+  --mm-secondary-soft: #EEF1E0;
+  /* Nötr zemin ve metin: sayfanın ana rengi */
+  --mm-ink: #1B1E20;
+  --mm-ink-2: #2A2E31;
+  --mm-surface: #FFFFFF;
+  --mm-surface-alt: #F3F4F3;
+  --mm-text: #1B1E20;
+  --mm-text-muted: #5B6166;
+  --mm-text-on-dark: #F4F5F4;
+  --mm-text-on-dark-muted: #B4BAB8;
+  --mm-border: #E1E3E2;
+  --mm-border-strong: #1B1E20;
+  --mm-border-on-dark: #3A3F42;
+  --mm-dugme-cerceve: #CDD1CF;
+  --mm-pk-teknoloji: #2F5D57;
+  --mm-pk-strateji: #3E4C5E;
+  --mm-pk-sanayi: #4B5A2A;
+  --mm-pk-kariyer: #7A6328;
+  --mm-pk-tarih: #6B3A32;
+  /* Fotoğraf yer tutucu (gerçek görsel gelene kadar) */
+  --mm-ph-1: #DADDDC;
+  --mm-ph-2: #B5BAB8;
+  /* Durum */
+  --mm-success: #1E7B4F;
+  --mm-warning: #8A5A00;
+  --mm-error: #B3261E;
+  --mm-info: #1D5FA8;
+  /* İhracat haritası durum renkleri (her durum listede ve lejantta yazıyla da belirtilir) */
+  --mm-durum-anlasma: #E3A93C;
+  --mm-durum-teslimat: #56B6DE;
+  --mm-durum-kullanimda: #A9C24B;
+  /* Veri skalası (tek renk ailesi; değer her zaman etiketle de yazılır) */
+  --mm-data-1: #3B4022;
+  --mm-data-2: #5E6E24;
+  --mm-data-3: #899C3F;
+  --mm-data-4: #B7C283;
+  --mm-data-5: #DDE3C2;
+  --mm-bayrak-kirmizi: #E30A17; /* Türk bayrağı: yalnız bayrak çiziminde */
+  --mm-bayrak-beyaz: #FFFFFF;
+  /* Tipografi */
+  /* Dada Haber ile aynı aile: Gilroy. Lisanslı font dosyası eklenene kadar en yakın açık font Urbanist devrededir. */
+  --mm-font-display: "Gilroy", "Urbanist", system-ui, sans-serif;
+  --mm-font-body: "Gilroy", "Urbanist", system-ui, sans-serif;
+  --mm-fs-xs: 0.8125rem;
+  --mm-fs-sm: 0.9375rem;
+  --mm-fs-base: 1rem;
+  --mm-fs-md: 1.0625rem;
+  --mm-fs-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --mm-fs-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --mm-fs-2xl: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  --mm-lh-tight: 1.08;
+  --mm-lh-heading: 1.2;
+  --mm-lh-body: 1.6;
+  --mm-ls-display: -0.02em;
+  /* Ölçü */
+  --mm-space-1: 0.25rem;
+  --mm-space-2: 0.5rem;
+  --mm-space-3: 0.75rem;
+  --mm-space-4: 1rem;
+  --mm-space-5: 1.5rem;
+  --mm-space-6: 2rem;
+  --mm-space-7: 3rem;
+  --mm-space-8: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --mm-container: 82rem;
+  --mm-kolon: 50rem; /* ortalı sayfaların okuma sütunu: haber, röportaj, dosya, bülten, firma */
+  --mm-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  /* Biçim dili: veri bileşenleri keskin, görseller yumuşak */
+  --mm-radius-data: 2px;
+  --mm-radius-control: 10px;
+  --mm-radius-media: 12px;
+  --mm-radius-pill: 10px;
+  --mm-radius-tam: 10px;
+  --mm-radius-etiket: 6px;
+  --mm-shadow: 0 1px 2px rgba(27, 30, 32, 0.06), 0 8px 24px rgba(27, 30, 32, 0.08);
+  --mm-veil: linear-gradient(180deg, rgba(27, 30, 32, 0.05) 15%, rgba(27, 30, 32, 0.62) 55%, rgba(27, 30, 32, 0.94) 100%);
+  --mm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --mm-secim-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.7 8.6 12 13.9l5.3-5.3 1.4 1.4L12 16.7 5.3 10z' fill='%235B6166'/%3E%3C/svg%3E");
+}
